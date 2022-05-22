@@ -51,3 +51,13 @@ The header of an array contains the following cells (all have a type of INTEGER)
  - Cell 5: The upper bound of the second dimension of the array
  - ...
 So the header size depends on the dimensions of the array. A one-dimensional array has a head of four cells, for example.
+
+# Memory Sections
+
+The VM contains the following memory sections:
+ - Code (section id=0): This is not an actual memory section, since it can't be referenced by any other reference. Attempting to read from this section or write to it would result in a fatal error.
+ - Const (section id=1): Contains string literals. Can only be read from.
+ - Globals (section id=2): Contains global variables.
+ - Stack (section id=3): The machine stack used by most instructions to read operands from and write results to.
+ - Heap (section id=4): This section contains dynamically allocated arrays.
+ - Frames (section id=100..): Each SUB/FUNCTION call has a frame section created for it where arguments and local variables reside. The frame is destroyed when the routine returns and all dynamic arrays pointed to in it (by references) are freed.
