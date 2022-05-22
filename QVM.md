@@ -55,9 +55,161 @@ So the header size depends on the dimensions of the array. A one-dimensional arr
 # Memory Sections
 
 The VM contains the following memory sections:
- - Code (section id=0): This is not an actual memory section, since it can't be referenced by any other reference. Attempting to read from this section or write to it would result in a fatal error.
+ - Code (section id=0): This is not an actual memory section, since it can't be referenced by any other reference. Attempting to read from this section or write to it would result in a fatal error. The code section does not contain normal cells. Instead it's a byte stream of VM instructions.
  - Const (section id=1): Contains string literals. Can only be read from.
  - Globals (section id=2): Contains global variables.
- - Stack (section id=3): The machine stack used by most instructions to read operands from and write results to.
+ - Stack (section id=3): The machine stack used by most instructions to read operands from and write results to. The stack is special in that it's the only section from which data can be copied to other sections, or written to from other sections. There are no instructions to move data between other sections directly.
  - Heap (section id=4): This section contains dynamically allocated arrays.
  - Frames (section id=100..): Each SUB/FUNCTION call has a frame section created for it where arguments and local variables reside. The frame is destroyed when the routine returns and all dynamic arrays pointed to in it (by references) are freed.
+
+# Instruction Set
+QVM supports the following instructions. Each instruction consists of a one byte op-code, and zero, one, or two operands.
+
+## ADD
+Pops two values from the stack, adds them together and pushes the result back onto the stack. The two values should be of the same type and the result will also be of this type.
+
+## AND
+Pops two values from the stack, performs bitwise AND on them, and pushes the result back onto the stack. The two values should both be of either type INTEGER or LONG and the result will be of the same type as these.
+
+## CALL address&
+CALL has a LONG operand, denoting where the routine to call is in the code. It pushes the current value of the IP register (pointing to the instruction after CALL) onto the stack as a LONG (32-bit integer) and then sets IP to the "address" operand.
+
+## CMP
+Pops two values from the stack, compares them and pushes the result back onto the stack. The two values should be of the same type. For numeric operands, a numeric comparison is performed. If the first value is smaller than the second, -1% (-1 as a 16-bit integer) is pushed on the stack. If they are equal 0% is pushed and if the first is greater than the second, 1% is pushed. If the two values are STRINGs, then a lexicographic comparison is perform and -1%, 0%, or 1% is pushed onto the stack.
+
+## CONV
+Performs a primitive type conversion. CONV is not a single instruction. It can take any of the following forms:
+ - conv%&
+ - conv%!
+ - conv%#
+ - conv&%
+ - conv&!
+ - conv&#
+ - conv#%
+ - conv#&
+ - conv#!
+The two characters after conv determine the source and destination types. For example, conv%# converts a 16-bit INTEGER value to a 64-bit float (DOUBLE) value.
+
+The instruction pops its argument from the stack, performs conversion, and pushes the result back onto the stack.
+
+## DIV
+Pops two values from the stack, divides the first by the second, and pushes the result back onto the stack. The two values should be of the same type. If the values are of INTEGER, LONG, or SINGLE types, the result is a SINGLE. If the values are DOUBLEs, the result is a DOUBLE.
+
+## EQ
+Pops one value from the stack. This value MUST be an INTEGER. If it's 0%, -1% is pushed onto the stack, otherwise 0% is pushed.
+
+## EXP
+Pops two values from the stack, raises the first to the power of the second, and returns the results back onto the stack. The two values should be of the same type.
+
+## GE
+Pops one value from the stack. This value MUST be an INTEGER. If it's 0% or 1%, -1% is pushed onto the stack, otherwise 0% is pushed.
+
+## GT
+Pops one value from the stack. This value MUST be an INTEGER. If it's 1%, -1% is pushed onto the stack, otherwise 0% is pushed.
+
+## IDIV
+Pops two values from the stack, divides the first by the second, and pushes the result back onto the stack. The two values should be of the same type, and can only be of INTEGER or LONG types. The result is of the same type as the two values.
+
+## IO subsystem%, operation%
+Performs an IO operation. "subsystem%" and "operation%" values are 16-bit integers.
+
+## JMP address&
+Performs an unconditional jump to the given address, that is, sets the IP register to the value of the "address&" operand.
+
+## JZ address&
+Pops an INTEGER value from the stack. If it's 0%, it jumps to the address given by the operand, otherwise does nothing.
+
+## LE
+Pops one value from the stack. This value MUST be an INTEGER. If it's -1% or 0%, -1% is pushed onto the stack, otherwise 0% is pushed.
+
+## LT
+Pops one value from the stack. This value MUST be an INTEGER. If it's -1%, -1% is pushed onto the stack, otherwise 0% is pushed.
+
+## MOD
+Pops two values from the stack, divides the first by the second, and pushes the result back onto the stack. The two values should both be either SINGLE or DOUBLE values. The result is of the same types as these values.
+
+## MUL
+Pops two values from the stack, multiplies them by each other and pushes the result back onto the stack. The two values should be of the same type and the result will also be of this type.
+
+## NE
+Pops one value from the stack. This value MUST be an INTEGER. If it's -1% or 1%, -1% is pushed onto the stack, otherwise 0% is pushed.
+
+## NEG
+Pops one value from the stack, negates it and pushes the result back onto the stack. The value must be numeric. The result will be of the same type as that value.
+
+## NOP
+Does nothing.
+
+## NOT
+Pops one value from the stack which should either be an INTEGER or a LONG. It performs bitwise NOT on this value and returns the result back onto the stack. The result will be of the same type as the value.
+
+## OR
+Pops two values from the stack, performs bitwise OR on them, and pushes the result back onto the stack. The two values should both be of either type INTEGER or LONG and the result will be of the same type as these.
+
+## PUSH value
+This instruction can be any of the following variants:
+ - PUSH% value%
+ - PUSH& value&
+ - PUSH! value!
+ - PUSH# value#
+ - PUSH$ value$
+It pushes the value of the operand onto the stack. The string value will be a 32-bit INTEGER denoting the index of a string literal in the CONST section.
+
+## PUSHc
+This instruction can be any of the following variants:
+ - PUSHM2%
+ - PUSHM2&
+ - PUSHM2!
+ - PUSHM2#
+ - PUSHM1%
+ - PUSHM1&
+ - PUSHM1!
+ - PUSHM1#
+ - PUSH0%
+ - PUSH0&
+ - PUSH0!
+ - PUSH0#
+ - PUSH1%
+ - PUSH1&
+ - PUSH1!
+ - PUSH1#
+ - PUSH2%
+ - PUSH2&
+ - PUSH2!
+ - PUSH2#
+
+Each instruction has an intrinsic value and type, and causes the intrinsic value to be pushed onto the stack. The M2 and M1 variants denote negative values, so for example PUSHM1! pushes a value of -1! (-1 as a 32-bit float) onto the stack.
+
+## READG var%
+Reads the value of the given variable from globals section and pushes it onto the stack. "var" is a 16-bit integer, denoting the index of the cell in the globals section to read from.
+
+## READL var%
+Reads the value of the given variable from the current call frame and pushes it onto the stack. "var" is a 16-bit integer, denoting the index of the cell in the call frame to read from.
+
+## RET
+Performs a return from a SUB (so there is no return value). In particular, it performs the following operations:
+ - Frees all dynamic values (in the heap section) pointed to by references in the current call frame.
+ - Destroys the current frame section.
+ - Pops a LONG value from the stack.
+ - Sets the value of the IP register to the popped value.
+
+## RETV
+Performs a return from a FUNCTION (so there is a return value). In particular, it performs the following operations:
+ - Frees all dynamic values (in the heap section) pointed to by references in the current call frame.
+ - Destroys the current frame section.
+ - Pops a value from the stack, which will be the return value of the function.
+ - Pops a LONG value from the stack.
+ - Sets the value of the IP register to the popped address.
+ - Pushes the return value onto the stack.
+
+## SUB
+Pops two values from the stack, subtracts the second from the first and pushes the result back onto the stack. The two values should be of the same type and the result will also be of this type.
+
+## STOREG var%
+Pops a value from the stack and stores it in the given global variable. var% is a 16-bit integer, denoting an index to a cell in the globals section to write to.
+
+## STOREL var%
+Pops a value from the stack and stores it in the given local variable. var% is a 16-bit integer, denoting an index to a cell in the current call frame to write to.
+
+## XOR
+Pops two values from the stack, performs bitwise XOR on them, and pushes the result back onto the stack. The two values should both be of either type INTEGER or LONG and the result will be of the same type as these.
