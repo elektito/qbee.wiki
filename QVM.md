@@ -98,6 +98,9 @@ Pops two values from the stack, divides the first by the second, and pushes the 
 ## EQ
 Pops one value from the stack. This value MUST be an INTEGER. If it's 0%, -1% is pushed onto the stack, otherwise 0% is pushed.
 
+## EQV
+Pops two values from the stack, performs bitwise EQV on them, and pushes the result back onto the stack. The two values should both be of either type INTEGER or LONG and the result will be of the same type as these.
+
 ## EXP
 Pops two values from the stack, raises the first to the power of the second, and returns the results back onto the stack. The two values should be of the same type.
 
@@ -109,6 +112,9 @@ Pops one value from the stack. This value MUST be an INTEGER. If it's 1%, -1% is
 
 ## IDIV
 Pops two values from the stack, divides the first by the second, and pushes the result back onto the stack. The two values should be of the same type, and can only be of INTEGER or LONG types. The result is of the same type as the two values.
+
+## IMP
+Pops two values from the stack, performs bitwise IMP on them, and pushes the result back onto the stack. The two values should both be of either type INTEGER or LONG and the result will be of the same type as these.
 
 ## IO subsystem%, operation%
 Performs an IO operation. "subsystem%" and "operation%" values are 16-bit integers.
