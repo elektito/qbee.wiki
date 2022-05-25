@@ -104,6 +104,9 @@ Pops two values from the stack, performs bitwise EQV on them, and pushes the res
 ## EXP
 Pops two values from the stack, raises the first to the power of the second, and returns the results back onto the stack. The two values should be of the same type.
 
+## FRAME params_size, vars_size
+Creates and enters a new call frame. `params_size` is an _unsigned_ 16-bit integer that shows the number of cells the parameters to the sub-routines take up. These are popped from the stack and copied to the frame. `vars_size` is another _unsigned_ 16-bit int that denotes the size of local variables in cells. The call frame will have `params_size + vars_size` cells and is linked to the caller frame.
+
 ## GE
 Pops one value from the stack. This value MUST be an INTEGER. If it's 0% or 1%, -1% is pushed onto the stack, otherwise 0% is pushed.
 
