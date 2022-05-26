@@ -92,6 +92,9 @@ The two characters after conv determine the source and destination types. For ex
 
 The instruction pops its argument from the stack, performs conversion, and pushes the result back onto the stack.
 
+## DEREF
+Reads a reference from the stack, then reads the value of the cell the reference points to, and pushes the value back onto the stack.
+
 ## DIV
 Pops two values from the stack, divides the first by the second, and pushes the result back onto the stack. The two values should be of the same type. If the values are of INTEGER, LONG, or SINGLE types, the result is a SINGLE. If the values are DOUBLEs, the result is a DOUBLE.
 
@@ -194,6 +197,9 @@ Reads the value of the given variable from globals section and pushes it onto th
 
 ## READL var%
 Reads the value of the given variable from the current call frame and pushes it onto the stack. "var" is a 16-bit integer, denoting the index of the cell in the call frame to read from.
+
+## REFIDX
+Reads a index from the stack and then a reference. The index must be an INTEGER or a LONG. It then adds the index to the reference and pushes the result back on the stack.
 
 ## RET
 Performs a return from a SUB (so there is no return value). In particular, it performs the following operations:
