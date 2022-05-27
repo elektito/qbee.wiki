@@ -43,13 +43,15 @@ There are two types of arrays:
  - $DYNAMIC arrays are references to $STATIC arrays.
 
 The header of an array contains the following cells (all have a type of INTEGER):
+
  - Cell 0: Reserved. Always a value of zero.
  - Cell 1: The number of the dimensions of an array.
  - Cell 2: The lower bound of the first dimension of the array
  - Cell 3: The upper bound of the first dimension of the array
- - Cell 4: The lower bound of the second dimension of the array.
+ - Cell 4: The lower bound of the second dimension of the array
  - Cell 5: The upper bound of the second dimension of the array
  - ...
+
 So the header size depends on the dimensions of the array. A one-dimensional array has a head of four cells, for example.
 
 # Memory Sections
