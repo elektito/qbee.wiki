@@ -75,6 +75,7 @@ Pops two values from the stack, adds them together and pushes the result back on
 Reads a reference to an element in an array. The reference to the array is expected to be on top of the stack and behind that will be the indices, in reverse order:
 
 stack before: idx1, idx2, ..., idxn, array_ref
+
 stack after: element_ref
 
 Before calculating the element reference and pushing it onto the stack, this instruction first performs array bounds checking.
