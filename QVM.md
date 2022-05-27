@@ -80,6 +80,8 @@ stack after: element_ref
 
 Before calculating the element reference and pushing it onto the stack, this instruction first performs array bounds checking.
 
+The indices are expected to be of INTEGER or LONG types.
+
 ## AND
 Pops two values from the stack, performs bitwise AND on them, and pushes the result back onto the stack. The two values should both be of either type INTEGER or LONG and the result will be of the same type as these.
 
