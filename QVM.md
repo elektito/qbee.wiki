@@ -70,6 +70,15 @@ QVM supports the following instructions. Each instruction consists of a one byte
 ## ADD
 Pops two values from the stack, adds them together and pushes the result back onto the stack. The two values should be of the same type and the result will also be of this type.
 
+## ARRIDX
+
+Reads a reference to an element in an array. The reference to the array is expected to be on top of the stack and behind that will be the indices, in reverse order:
+
+stack before: idx1, idx2, ..., idxn, array_ref
+stack after: element_ref
+
+Before calculating the element reference and pushing it onto the stack, this instruction first performs array bounds checking.
+
 ## AND
 Pops two values from the stack, performs bitwise AND on them, and pushes the result back onto the stack. The two values should both be of either type INTEGER or LONG and the result will be of the same type as these.
 
