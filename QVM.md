@@ -206,11 +206,17 @@ This instruction can be any of the following variants:
 
 Each instruction has an intrinsic value and type, and causes the intrinsic value to be pushed onto the stack. The M2 and M1 variants denote negative values, so for example PUSHM1! pushes a value of -1! (-1 as a 32-bit float) onto the stack.
 
-## READG var%
-Reads the value of the given variable from globals section and pushes it onto the stack. "var" is a 16-bit integer, denoting the index of the cell in the globals section to read from.
+## READG var
+Reads the value of the given variable from globals section and pushes it onto the stack. "var" is a 16-bit unsigned integer, denoting the index of the cell in the globals section to read from.
 
-## READL var%
-Reads the value of the given variable from the current call frame and pushes it onto the stack. "var" is a 16-bit integer, denoting the index of the cell in the call frame to read from.
+## READIDXG var, idx
+Reads the value at index "idx" of the given global variable. This is useful for reading fields inside a struct.
+
+## READIDXL var, idx
+Reads the value at index "idx" of the given local variable. This is useful for reading fields inside a struct.
+
+## READL var
+Reads the value of the given variable from the current call frame and pushes it onto the stack. "var" is a 16-bit unsigned integer, denoting the index of the cell in the call frame to read from.
 
 ## REFIDX
 Reads a index from the stack and then a reference. The index must be an INTEGER or a LONG. It then adds the index to the reference and pushes the result back on the stack.
@@ -237,8 +243,20 @@ Pops two values from the stack, subtracts the second from the first and pushes t
 ## STOREG var%
 Pops a value from the stack and stores it in the given global variable. var% is a 16-bit integer, denoting an index to a cell in the globals section to write to.
 
+## STOREIDXG var, idx
+Pops a value from the stack and writes it at index "idx" of the given global variable. This is useful for writing to fields inside a struct.
+
+## STOREIDXL var, idx
+Pops a value from the stack and writes it at index "idx" of the given local variable. This is useful for writing to fields inside a struct.
+
 ## STOREL var%
 Pops a value from the stack and stores it in the given local variable. var% is a 16-bit integer, denoting an index to a cell in the current call frame to write to.
+
+## STOREREF
+Reads a reference and a value from the stack and writes the value to the cell the reference points to.
+
+Stack before: ..., value, reference
+Stack after: ...
 
 ## XOR
 Pops two values from the stack, performs bitwise XOR on them, and pushes the result back onto the stack. The two values should both be of either type INTEGER or LONG and the result will be of the same type as these.
