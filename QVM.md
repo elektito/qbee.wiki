@@ -2,6 +2,8 @@ QVM is the first and main target of the qbee compiler. It's a stack machine with
 
 # Memory Cells
 
+All memory cells are initialized to a special null value. When a null cell is read for the first time, it returns the zero value of the type it's read as. For example, if a null cell is read by the readl& instruction, it will return a 32-bit signed integer value 0. But if it's read with readidxg$, it's read as an empty string. After the first read, the cell will change type to the type it was first read as. Any attempt to read it as another type, will cause the machine to panic.
+
 ## Primitive Types
 The primitive types that each cell can hold are:
  - INTEGER: 16 bit integer
@@ -206,17 +208,37 @@ This instruction can be any of the following variants:
 
 Each instruction has an intrinsic value and type, and causes the intrinsic value to be pushed onto the stack. The M2 and M1 variants denote negative values, so for example PUSHM1! pushes a value of -1! (-1 as a 32-bit float) onto the stack.
 
-## READG var
-Reads the value of the given variable from globals section and pushes it onto the stack. "var" is a 16-bit unsigned integer, denoting the index of the cell in the globals section to read from.
+## READG{t} var
 
-## READIDXG var, idx
-Reads the value at index "idx" of the given global variable. This is useful for reading fields inside a struct.
+This instruction has five variants: READG%, READG&, READG!, READG#, and READG$.
 
-## READIDXL var, idx
-Reads the value at index "idx" of the given local variable. This is useful for reading fields inside a struct.
+It reads the value of the given variable from globals section and pushes it onto the stack. "var" is a 16-bit unsigned integer, denoting the index of the cell in the globals section to read from.
 
-## READL var
-Reads the value of the given variable from the current call frame and pushes it onto the stack. "var" is a 16-bit unsigned integer, denoting the index of the cell in the call frame to read from.
+If the memory cell is null, it will change type to the type of the instruction, and returns the zero/empty value for that type.
+
+## READIDXG{t} var, idx
+
+This instruction has five variants: READIDXG%, READIDXG&, READIDXG!, READIDXG#, and READIDXG$.
+
+It reads the value at index "idx" of the given global variable. This is useful for reading fields inside a struct.
+
+If the memory cell is null, it will change type to the type of the instruction, and returns the zero/empty value for that type.
+
+## READIDXL{t} var, idx
+
+This instruction has five variants: READIDXL%, READIDXL&, READIDXL!, READIDXL#, and READIDXL$.
+
+It reads the value at index "idx" of the given local variable. This is useful for reading fields inside a struct.
+
+If the memory cell is null, it will change type to the type of the instruction, and returns the zero/empty value for that type.
+
+## READL{t} var
+
+This instruction has five variants: READL%, READL&, READL!, READL#, and READL$.
+
+It reads the value of the given variable from the current call frame and pushes it onto the stack. "var" is a 16-bit unsigned integer, denoting the index of the cell in the call frame to read from.
+
+If the memory cell is null, it will change type to the type of the instruction, and returns the zero/empty value for that type.
 
 ## REFIDX
 Reads a index from the stack and then a reference. The index must be an INTEGER or a LONG. It then adds the index to the reference and pushes the result back on the stack.
@@ -240,17 +262,29 @@ Performs a return from a FUNCTION (so there is a return value). In particular, i
 ## SUB
 Pops two values from the stack, subtracts the second from the first and pushes the result back onto the stack. The two values should be of the same type and the result will also be of this type.
 
-## STOREG var%
-Pops a value from the stack and stores it in the given global variable. var% is a 16-bit integer, denoting an index to a cell in the globals section to write to.
+## STOREG{t} var%
+
+This instruction has five variants: STOREG%, STOREG&, STOREG!, STOREG#, and STOREG$.
+
+It pops a value from the stack and stores it in the given global variable. var% is a 16-bit integer, denoting an index to a cell in the globals section to write to.
 
 ## STOREIDXG var, idx
-Pops a value from the stack and writes it at index "idx" of the given global variable. This is useful for writing to fields inside a struct.
 
-## STOREIDXL var, idx
-Pops a value from the stack and writes it at index "idx" of the given local variable. This is useful for writing to fields inside a struct.
+This instruction has five variants: STOREIDXG%, STOREIDXG&, STOREIDXG!, STOREIDXG#, and STOREIDXG$.
 
-## STOREL var%
-Pops a value from the stack and stores it in the given local variable. var% is a 16-bit integer, denoting an index to a cell in the current call frame to write to.
+It pops a value from the stack and writes it at index "idx" of the given global variable. This is useful for writing to fields inside a struct.
+
+## STOREIDXL{t} var, idx
+
+This instruction has five variants: STOREIDXL%, STOREIDXL&, STOREIDXL!, STOREIDXL#, and STOREIDXL$.
+
+It pops a value from the stack and writes it at index "idx" of the given local variable. This is useful for writing to fields inside a struct.
+
+## STOREL{t} var%
+
+This instruction has five variants: STOREL%, STOREL&, STOREL!, STOREL#, and STOREL$.
+
+It pops a value from the stack and stores it in the given local variable. var% is a 16-bit integer, denoting an index to a cell in the current call frame to write to.
 
 ## STOREREF
 Reads a reference and a value from the stack and writes the value to the cell the reference points to.
