@@ -6,6 +6,8 @@ All memory cells are initialized to a special null value. When a null cell is re
 
 This auto-initialization mechanism is the reason why the read instructions in QVM are typed ("readl%", "readl&", etc), but the store instructions are not.
 
+Also, notice that auto-initialization only works for non-reference reads. Attempting to read a reference from a null cell will cause a panic.
+
 ## Primitive Types
 The primitive types that each cell can hold are:
  - INTEGER: 16 bit integer
@@ -212,35 +214,35 @@ Each instruction has an intrinsic value and type, and causes the intrinsic value
 
 ## READG{t} var
 
-This instruction has five variants: READG%, READG&, READG!, READG#, and READG$.
+This instruction has six variants: READG%, READG&, READG!, READG#, READG$, and READ@.
 
 It reads the value of the given variable from globals section and pushes it onto the stack. "var" is a 16-bit unsigned integer, denoting the index of the cell in the globals section to read from.
 
-If the memory cell is null, it will change type to the type of the instruction, and returns the zero/empty value for that type.
+If the memory cell is null, the first five variants will initialize the cell with the zero/empty value corresponding to the instruction type, and return it. READ@ requires the cell already contains a reference. Attempting to read a reference from a null cell will cause a panic.
 
 ## READIDXG{t} var, idx
 
-This instruction has five variants: READIDXG%, READIDXG&, READIDXG!, READIDXG#, and READIDXG$.
+This instruction has six variants: READIDXG%, READIDXG&, READIDXG!, READIDXG#, READIDXG$, and READ@.
 
 It reads the value at index "idx" of the given global variable. This is useful for reading fields inside a struct.
 
-If the memory cell is null, it will change type to the type of the instruction, and returns the zero/empty value for that type.
+If the memory cell is null, the first five variants will initialize the cell with the zero/empty value corresponding to the instruction type, and return it. READ@ requires the cell already contains a reference. Attempting to read a reference from a null cell will cause a panic.
 
 ## READIDXL{t} var, idx
 
-This instruction has five variants: READIDXL%, READIDXL&, READIDXL!, READIDXL#, and READIDXL$.
+This instruction has six variants: READIDXL%, READIDXL&, READIDXL!, READIDXL#, READIDXL$, and READIDXL@.
 
 It reads the value at index "idx" of the given local variable. This is useful for reading fields inside a struct.
 
-If the memory cell is null, it will change type to the type of the instruction, and returns the zero/empty value for that type.
+If the memory cell is null, the first five variants will initialize the cell with the zero/empty value corresponding to the instruction type, and return it. READ@ requires the cell already contains a reference. Attempting to read a reference from a null cell will cause a panic.
 
 ## READL{t} var
 
-This instruction has five variants: READL%, READL&, READL!, READL#, and READL$.
+This instruction has six variants: READL%, READL&, READL!, READL#, READL$, and READ@.
 
 It reads the value of the given variable from the current call frame and pushes it onto the stack. "var" is a 16-bit unsigned integer, denoting the index of the cell in the call frame to read from.
 
-If the memory cell is null, it will change type to the type of the instruction, and returns the zero/empty value for that type.
+If the memory cell is null, the first five variants will initialize the cell with the zero/empty value corresponding to the instruction type, and return it. READ@ requires the cell already contains a reference. Attempting to read a reference from a null cell will cause a panic.
 
 ## REFIDX
 Reads a index from the stack and then a reference. The index must be an INTEGER or a LONG. It then adds the index to the reference and pushes the result back on the stack.
