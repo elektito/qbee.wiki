@@ -4,6 +4,8 @@ QVM is the first and main target of the qbee compiler. It's a stack machine with
 
 All memory cells are initialized to a special null value. When a null cell is read for the first time, it returns the zero value of the type it's read as. For example, if a null cell is read by the readl& instruction, it will return a 32-bit signed integer value 0. But if it's read with readidxg$, it's read as an empty string. After the first read, the cell will change type to the type it was first read as. Any attempt to read it as another type, will cause the machine to panic.
 
+This auto-initialization mechanism is the reason why the read instructions in QVM are typed ("readl%", "readl&", etc), but the store instructions are not.
+
 ## Primitive Types
 The primitive types that each cell can hold are:
  - INTEGER: 16 bit integer
@@ -262,29 +264,21 @@ Performs a return from a FUNCTION (so there is a return value). In particular, i
 ## SUB
 Pops two values from the stack, subtracts the second from the first and pushes the result back onto the stack. The two values should be of the same type and the result will also be of this type.
 
-## STOREG{t} var%
+## STOREG var%
 
-This instruction has five variants: STOREG%, STOREG&, STOREG!, STOREG#, and STOREG$.
-
-It pops a value from the stack and stores it in the given global variable. var% is a 16-bit integer, denoting an index to a cell in the globals section to write to.
+Pops a value from the stack and stores it in the given global variable. var% is a 16-bit integer, denoting an index to a cell in the globals section to write to.
 
 ## STOREIDXG var, idx
 
-This instruction has five variants: STOREIDXG%, STOREIDXG&, STOREIDXG!, STOREIDXG#, and STOREIDXG$.
+Pops a value from the stack and writes it at index "idx" of the given global variable. This is useful for writing to fields inside a struct.
 
-It pops a value from the stack and writes it at index "idx" of the given global variable. This is useful for writing to fields inside a struct.
+## STOREIDXL var, idx
 
-## STOREIDXL{t} var, idx
+Pops a value from the stack and writes it at index "idx" of the given local variable. This is useful for writing to fields inside a struct.
 
-This instruction has five variants: STOREIDXL%, STOREIDXL&, STOREIDXL!, STOREIDXL#, and STOREIDXL$.
+## STOREL var%
 
-It pops a value from the stack and writes it at index "idx" of the given local variable. This is useful for writing to fields inside a struct.
-
-## STOREL{t} var%
-
-This instruction has five variants: STOREL%, STOREL&, STOREL!, STOREL#, and STOREL$.
-
-It pops a value from the stack and stores it in the given local variable. var% is a 16-bit integer, denoting an index to a cell in the current call frame to write to.
+Pops a value from the stack and stores it in the given local variable. var% is a 16-bit integer, denoting an index to a cell in the current call frame to write to.
 
 ## STOREREF
 Reads a reference and a value from the stack and writes the value to the cell the reference points to.
