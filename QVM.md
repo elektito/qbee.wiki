@@ -286,6 +286,7 @@ Pops a value from the stack and stores it in the given local variable. var% is a
 Reads a reference and a value from the stack and writes the value to the cell the reference points to.
 
 Stack before: ..., value, reference
+
 Stack after: ...
 
 ## XOR
