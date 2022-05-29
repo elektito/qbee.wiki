@@ -136,6 +136,9 @@ Pops one value from the stack. This value MUST be an INTEGER. If it's 0% or 1%, 
 ## GT
 Pops one value from the stack. This value MUST be an INTEGER. If it's 1%, -1% is pushed onto the stack, otherwise 0% is pushed.
 
+## HALT
+Halts machine execution.
+
 ## IDIV
 Pops two values from the stack, divides the first by the second, and pushes the result back onto the stack. The two values should be of the same type, and can only be of INTEGER or LONG types. The result is of the same type as the two values.
 
