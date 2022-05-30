@@ -122,6 +122,9 @@ Reads a reference from the stack, then reads the value of the cell the reference
 ## DIV
 Pops two values from the stack, divides the first by the second, and pushes the result back onto the stack. The two values should be of the same type. If the values are of INTEGER, LONG, or SINGLE types, the result is a SINGLE. If the values are DOUBLEs, the result is a DOUBLE.
 
+## DUPL
+Duplicates the value on top of the stack.
+
 ## EQ
 Pops one value from the stack. This value MUST be an INTEGER. If it's 0%, -1% is pushed onto the stack, otherwise 0% is pushed.
 
@@ -184,6 +187,9 @@ Pops one value from the stack which should either be an INTEGER or a LONG. It pe
 
 ## OR
 Pops two values from the stack, performs bitwise OR on them, and pushes the result back onto the stack. The two values should both be of either type INTEGER or LONG and the result will be of the same type as these.
+
+## POP
+Pops a value from the stack and throws it away.
 
 ## PUSH value
 This instruction can be any of the following variants:
