@@ -76,9 +76,9 @@ QVM supports the following instructions. Each instruction consists of a one byte
 ## ADD
 Pops two values from the stack, adds them together and pushes the result back onto the stack. The two values should be of the same type and the result will also be of this type.
 
-## ARRIDX
+## ARRIDX n_indices
 
-Reads a reference to an element in an array. The reference to the array is expected to be on top of the stack and behind that will be the indices, in reverse order:
+Reads a reference to an element in an array. The operand (and unsigned 8-bit integer) is the number of indices. The reference to the array is expected to be on top of the stack and behind that will be the indices in reverse order:
 
 stack before: idx1, idx2, ..., idxn, array_ref
 
