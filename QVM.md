@@ -76,6 +76,10 @@ QVM supports the following instructions. Each instruction consists of a one byte
 ## ADD
 Pops two values from the stack, adds them together and pushes the result back onto the stack. The two values should be of the same type and the result will also be of this type.
 
+## ALLOCARR n_dims
+
+Allocates a dynamic array with n_dims dimensions and put a reference to it onto the stack. The instruction reads n_dims pairs of (lbound, ubound) values from the stack (in reverse order).
+
 ## ARRIDX n_indices
 
 Reads a reference to an element in an array. The operand (and unsigned 8-bit integer) is the number of indices. The reference to the array is expected to be on top of the stack and behind that will be the indices in reverse order:
