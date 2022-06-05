@@ -305,5 +305,12 @@ Stack before: ..., value, reference
 
 Stack after: ...
 
+## SWAP
+Swaps the two top values on the stack.
+
+Stack before: ..., value1, value2
+
+Stack after: ..., value2, value1
+
 ## XOR
 Pops two values from the stack, performs bitwise XOR on them, and pushes the result back onto the stack. The two values should both be of either type INTEGER or LONG and the result will be of the same type as these.
