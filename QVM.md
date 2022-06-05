@@ -276,6 +276,9 @@ Performs a return from a FUNCTION (so there is a return value). In particular, i
  - Sets the value of the IP register to the popped address.
  - Pushes the return value onto the stack.
 
+## SIGN
+Reads a numeric value from the stack, and pushes 1, 0, or -1 back onto the stack depending its sign. The type of the pushed value will be the same as the type of the read value.
+
 ## SUB
 Pops two values from the stack, subtracts the second from the first and pushes the result back onto the stack. The two values should be of the same type and the result will also be of this type.
 
