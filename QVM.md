@@ -312,5 +312,12 @@ Stack before: ..., value1, value2
 
 Stack after: ..., value2, value1
 
+## SWAPPREV
+Swaps the third top most item on the stack with the second top most one.
+
+Stack before: ..., value1, value2, value3
+
+Stack after: ..., value2, value1, value3
+
 ## XOR
 Pops two values from the stack, performs bitwise XOR on them, and pushes the result back onto the stack. The two values should both be of either type INTEGER or LONG and the result will be of the same type as these.
