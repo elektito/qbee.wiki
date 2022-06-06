@@ -137,6 +137,12 @@ Pops two values from the stack, raises the first to the power of the second, and
 ## FRAME params_size, vars_size
 Creates and enters a new call frame. `params_size` is an _unsigned_ 16-bit integer that shows the number of cells the parameters to the sub-routines take up. These are popped from the stack and copied to the frame. `vars_size` is another _unsigned_ 16-bit int that denotes the size of local variables in cells. The call frame will have `params_size + vars_size` cells and is linked to the caller frame.
 
+Notice that, when FRAME is called, it is assumed that the return address (pushed by the CALL instruction) is on top of the stack. This value is pushed back onto the stack after reading the arguments.
+
+Stack before: ..., arg1, arg2, ..., argn, return_address
+
+Stack after: ..., return_address
+
 ## GE
 Pops one value from the stack. This value MUST be an INTEGER. If it's 0% or 1%, -1% is pushed onto the stack, otherwise 0% is pushed.
 
@@ -148,6 +154,9 @@ Halts machine execution.
 
 ## IDIV
 Pops two values from the stack, divides the first by the second, and pushes the result back onto the stack. The two values should be of the same type, and can only be of INTEGER or LONG types. The result is of the same type as the two values.
+
+## IJMP
+Pops a LONG value from the stack and sets IP register to its value. This effectively performs an indirect jump. This is effectively similar to what the RET instruction does, except IJMP does not do anything with the current call frame.
 
 ## IMP
 Pops two values from the stack, performs bitwise IMP on them, and pushes the result back onto the stack. The two values should both be of either type INTEGER or LONG and the result will be of the same type as these.
