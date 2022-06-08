@@ -288,6 +288,9 @@ Performs a return from a FUNCTION (so there is a return value). In particular, i
  - Sets the value of the IP register to the popped address.
  - Pushes the return value onto the stack.
 
+## SDBL
+Reads a STRING from the stack, converts it to a number and pushes the results back onto the stack as a DOUBLE. White space is stripped from the beginning of the string, and conversion is stopped when we reach the first non-numeric character (or the end of the string).
+
 ## SIGN
 Reads a numeric value from the stack, and pushes 1, 0, or -1 back onto the stack depending its sign. The type of the pushed value will be the same as the type of the read value.
 
