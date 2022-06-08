@@ -203,6 +203,9 @@ Does nothing.
 ## NOT
 Pops one value from the stack which should either be an INTEGER or a LONG. It performs bitwise NOT on this value and returns the result back onto the stack. The result will be of the same type as the value.
 
+## NTOS
+Reads a numeric value from the stack and pushes its STRING representation back onto the stack.
+
 ## OR
 Pops two values from the stack, performs bitwise OR on them, and pushes the result back onto the stack. The two values should both be of either type INTEGER or LONG and the result will be of the same type as these.
 
