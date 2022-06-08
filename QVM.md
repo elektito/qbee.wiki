@@ -161,6 +161,9 @@ Pops a LONG value from the stack and sets IP register to its value. This effecti
 ## IMP
 Pops two values from the stack, performs bitwise IMP on them, and pushes the result back onto the stack. The two values should both be of either type INTEGER or LONG and the result will be of the same type as these.
 
+## INT
+Pops a numeric value from the stack and pushes back a LONG that is the largest number less than or equal to that value.
+
 ## IO subsystem%, operation%
 Performs an IO operation. "subsystem%" and "operation%" values are 16-bit integers.
 
