@@ -332,8 +332,14 @@ Stack before: ..., value, reference
 
 Stack after: ...
 
+## STRLEFT
+Pops a STRING and an INTEGER n from the stack. Pushes back a new string containing the left n characters of the string.
+
 ## STRLEN
 Reads a STRING value from the stack, and pushes its length back onto the stack as a LONG.
+
+## STRRIGHT
+Pops a STRING and an INTEGER n from the stack. Pushes back a new string containing the right n characters of the string.
 
 ## SWAP
 Swaps the two top values on the stack.
