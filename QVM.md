@@ -98,6 +98,9 @@ Pops two values from the stack, performs bitwise AND on them, and pushes the res
 ## CALL address&
 CALL has a LONG operand, denoting where the routine to call is in the code. It pushes the current value of the IP register (pointing to the instruction after CALL) onto the stack as a LONG (32-bit integer) and then sets IP to the "address" operand.
 
+## CHR
+Reads an INTEGER from the stack, interprets it as an ASCII code, and returns a STRING of length one containing the character with the given code.
+
 ## CMP
 Pops two values from the stack, compares them and pushes the result back onto the stack. The two values should be of the same type. For numeric operands, a numeric comparison is performed. If the first value is smaller than the second, -1% (-1 as a 16-bit integer) is pushed on the stack. If they are equal 0% is pushed and if the first is greater than the second, 1% is pushed. If the two values are STRINGs, then a lexicographic comparison is perform and -1%, 0%, or 1% is pushed onto the stack.
 
@@ -172,6 +175,9 @@ Performs an unconditional jump to the given address, that is, sets the IP regist
 
 ## JZ address&
 Pops an INTEGER value from the stack. If it's 0%, it jumps to the address given by the operand, otherwise does nothing.
+
+## LCASE
+Pops a STRING from the stack, converts it to lower case, and pushes back the result back on the stack.
 
 ## LE
 Pops one value from the stack. This value MUST be an INTEGER. If it's -1% or 0%, -1% is pushed onto the stack, otherwise 0% is pushed.
@@ -339,6 +345,9 @@ Swaps the third top most item on the stack with the second top most one.
 Stack before: ..., value1, value2, value3
 
 Stack after: ..., value2, value1, value3
+
+## UCASE
+Pops a STRING from the stack, converts it to upper case, and pushes back the result back on the stack.
 
 ## XOR
 Pops two values from the stack, performs bitwise XOR on them, and pushes the result back onto the stack. The two values should both be of either type INTEGER or LONG and the result will be of the same type as these.
