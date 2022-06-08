@@ -314,6 +314,9 @@ Stack before: ..., value, reference
 
 Stack after: ...
 
+## STRLEN
+Reads a STRING value from the stack, and pushes its length back onto the stack as a LONG.
+
 ## SWAP
 Swaps the two top values on the stack.
 
