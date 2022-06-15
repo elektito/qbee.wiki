@@ -341,6 +341,10 @@ Reads a STRING value from the stack, and pushes its length back onto the stack a
 ## STRMID
 Reads a STRING and two INTEGER values "start" and "length" from the stack, then it reads a sub-string starting at "start" with the given "length". If "length" is negative, a sub-string until the end of the string will be created. The result will be pushed back onto the stack.
 
+Note: The start index is assumed to be 1-based.
+
+Note: Non-positive values for start and length would cause an error.
+
 ## STRRIGHT
 Pops a STRING and an INTEGER n from the stack. Pushes back a new string containing the right n characters of the string.
 
