@@ -339,7 +339,7 @@ Pops a STRING and an INTEGER n from the stack. Pushes back a new string containi
 Reads a STRING value from the stack, and pushes its length back onto the stack as a LONG.
 
 ## STRMID
-Reads a STRING and two INTEGER values "start" and "length" from the stack, then it reads a sub-string starting at "start" with the given "length". If "length" is negative, a sub-string until the end of the string will be created. The result will be pushed back onto the stack.
+Reads a STRING and an integer ("start") and either another integer or a long value ("length") from the stack, then it reads a sub-string starting at "start" with the given "length". If "length" is LONG, its value is ignored and a sub-string until the end of the string will be created. The result will be pushed back onto the stack.
 
 Note: The start index is assumed to be 1-based.
 
