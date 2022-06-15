@@ -186,7 +186,7 @@ Pops one value from the stack. This value MUST be an INTEGER. If it's -1% or 0%,
 Pops one value from the stack. This value MUST be an INTEGER. If it's -1%, -1% is pushed onto the stack, otherwise 0% is pushed.
 
 ## MOD
-Pops two values from the stack, divides the first by the second, and pushes the result back onto the stack. The two values should both be either SINGLE or DOUBLE values. The result is of the same types as these values.
+Pops two values from the stack, divides the first by the second, and pushes the remainder back onto the stack. The two values should both be either INTEGER or LONG values. The result is of the same types as these values.
 
 ## MUL
 Pops two values from the stack, multiplies them by each other and pushes the result back onto the stack. The two values should be of the same type and the result will also be of this type.
