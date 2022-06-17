@@ -95,6 +95,9 @@ The indices are expected to be of INTEGER or LONG types.
 ## AND
 Pops two values from the stack, performs bitwise AND on them, and pushes the result back onto the stack. The two values should both be of either type INTEGER or LONG and the result will be of the same type as these.
 
+## ASC
+Reads a STRING from the stack and pushes the ascii code of its first character back onto the stack. If the string is empty, a trap will occur.
+
 ## CALL address&
 CALL has a LONG operand, denoting where the routine to call is in the code. It pushes the current value of the IP register (pointing to the instruction after CALL) onto the stack as a LONG (32-bit integer) and then sets IP to the "address" operand.
 
