@@ -249,6 +249,10 @@ This instruction can be any of the following variants:
 
 Each instruction has an intrinsic value and type, and causes the intrinsic value to be pushed onto the stack. The M2 and M1 variants denote negative values, so for example PUSHM1! pushes a value of -1! (-1 as a 32-bit float) onto the stack.
 
+## PUSHREF{scope} var
+
+This instruction has two variants: PUSHREFL and PUSHREFG. These instructions push a reference to a given variable onto the stack.
+
 ## READG{t} var
 
 This instruction has six variants: READG%, READG&, READG!, READG#, READG$, and READ@.
