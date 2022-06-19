@@ -125,8 +125,8 @@ The two characters after conv determine the source and destination types. For ex
 
 The instruction pops its argument from the stack, performs conversion, and pushes the result back onto the stack.
 
-## DEREF
-Reads a reference from the stack, then reads the value of the cell the reference points to, and pushes the value back onto the stack.
+## DEREF{type_char}
+Reads a reference from the stack, then reads the value of the cell the reference points to, and pushes the value back onto the stack. This function has five variants, one for each primitive type: DEREF%, DEREF&, DEREF!, DEREF#, and DEREF$. The purpose of having these variants is the same as having them for READ instructions: to auto-initialize variables when they are first read.
 
 ## DIV
 Pops two values from the stack, divides the first by the second, and pushes the result back onto the stack. The two values should be of the same type. If the values are of INTEGER, LONG, or SINGLE types, the result is a SINGLE. If the values are DOUBLEs, the result is a DOUBLE.
