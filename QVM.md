@@ -82,7 +82,7 @@ Allocates a dynamic array with n_dims dimensions and put a reference to it onto 
 
 ## ARRIDX n_indices
 
-Reads a reference to an element in an array. The operand (and unsigned 8-bit integer) is the number of indices. The reference to the array is expected to be on top of the stack and behind that will be the indices in reverse order:
+Reads a reference to an element in an array. The operand (an unsigned 8-bit integer) is the number of indices. The reference to the array is expected to be on top of the stack and behind that will be the indices in reverse order:
 
 stack before: idx1, idx2, ..., idxn, array_ref
 
