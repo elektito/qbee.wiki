@@ -164,6 +164,12 @@ Halts machine execution.
 ## IDIV
 Pops two values from the stack, divides the first by the second, and pushes the result back onto the stack. The two values should be of the same type, and can only be of INTEGER or LONG types. The result is of the same type as the two values.
 
+## INITARRG var_idx, n_dims, element_size
+Initializes a global static array. var_idx is an unsigned short containing the variable index in the globals section. n_dims (an unsigned 8-bit integer) is the number of dimensions in the array, and element_size is a signed 32-bit integer containing the size of each element in the array in cells.
+
+## INITARRL var_idx, n_dims, element_size
+Initializes a local static array. var_idx is an unsigned short containing the variable index in the current call frame. n_dims (an unsigned 8-bit integer) is the number of dimensions in the array, and element_size is a signed 32-bit integer containing the size of each element in the array in cells.
+
 ## IJMP
 Pops a LONG value from the stack and sets IP register to its value. This effectively performs an indirect jump. This is effectively similar to what the RET instruction does, except IJMP does not do anything with the current call frame.
 
