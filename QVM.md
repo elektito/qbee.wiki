@@ -52,13 +52,14 @@ The header of an array contains the following cells (all have a type of INTEGER)
 
  - Cell 0: Reserved. Always a value of zero.
  - Cell 1: The number of the dimensions of an array.
- - Cell 2: The lower bound of the first dimension of the array
- - Cell 3: The upper bound of the first dimension of the array
- - Cell 4: The lower bound of the second dimension of the array
- - Cell 5: The upper bound of the second dimension of the array
+ - Cell 2: Element size for the array (in cells)
+ - Cell 3: The lower bound of the first dimension of the array
+ - Cell 4: The upper bound of the first dimension of the array
+ - Cell 5: The lower bound of the second dimension of the array
+ - Cell 6: The upper bound of the second dimension of the array
  - ...
 
-So the header size depends on the dimensions of the array. A one-dimensional array has a head of four cells, for example.
+So the header size depends on the dimensions of the array. A one-dimensional array has a header of five cells, for example.
 
 # Memory Sections
 
@@ -76,9 +77,11 @@ QVM supports the following instructions. Each instruction consists of a one byte
 ## ADD
 Pops two values from the stack, adds them together and pushes the result back onto the stack. The two values should be of the same type and the result will also be of this type.
 
-## ALLOCARR n_dims
+## ALLOCARR n_dims, element_size
 
-Allocates a dynamic array with n_dims dimensions and put a reference to it onto the stack. The instruction reads n_dims pairs of (lbound, ubound) values from the stack (in reverse order).
+Allocates a dynamic array with n_dims dimensions and put a reference to it onto the stack. The instruction reads n_dims pairs of (lbound, ubound) values from the stack (in reverse order), as well as element size (all LONGs)
+
+stack before: ..., dim1_lbound, dim1_ubound, ..., dimn_lbound, dimn_ubound, element_size
 
 ## ARRIDX n_indices
 
