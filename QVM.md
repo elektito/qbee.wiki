@@ -361,6 +361,14 @@ Note: The start index is assumed to be 1-based.
 
 Note: Non-positive values for start and length would cause an error.
 
+## STRREP
+Reads a STRING or ASCII code, as well as an integer n from the stack, and pushes back a string containing the n characters with the given ASCII code or the first character of the given string n times.
+
+Stack before: ..., n, char
+Stack after: ..., result
+
+With char=65 and n=3, result will be "AAA". With char="XYZ" and n=3, result will be "XXX".
+
 ## STRRIGHT
 Pops a STRING and an INTEGER n from the stack. Pushes back a new string containing the right n characters of the string.
 
