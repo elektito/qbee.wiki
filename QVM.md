@@ -107,6 +107,12 @@ CALL has a LONG operand, denoting where the routine to call is in the code. It p
 ## CHR
 Reads an INTEGER from the stack, interprets it as an ASCII code, and returns a STRING of length one containing the character with the given code.
 
+## CINT
+Pops a numeric value from the stack, rounds it and pushes it back onto the stack as an INTEGER.
+
+## CLNG
+Pops a numeric value from the stack, rounds it and pushes it back onto the stack as a LONG.
+
 ## CMP
 Pops two values from the stack, compares them and pushes the result back onto the stack. The two values should be of the same type. For numeric operands, a numeric comparison is performed. If the first value is smaller than the second, -1% (-1 as a 16-bit integer) is pushed on the stack. If they are equal 0% is pushed and if the first is greater than the second, 1% is pushed. If the two values are STRINGs, then a lexicographic comparison is perform and -1%, 0%, or 1% is pushed onto the stack.
 
