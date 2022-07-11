@@ -48,7 +48,7 @@ There are two types of arrays:
  - $STATIC arrays are simply contiguous ranges of similarly-typed cells. They also have a header at the beginning denoting dimensions of the array.
  - $DYNAMIC arrays are references to $STATIC arrays.
 
-The header of an array contains the following cells (all have a type of INTEGER):
+The header of an array contains the following cells (all have a type of LONG):
 
  - Cell 0: Reserved. Always a value of zero.
  - Cell 1: The number of the dimensions of an array.
@@ -193,6 +193,15 @@ Performs an unconditional jump to the given address, that is, sets the IP regist
 
 ## JZ address&
 Pops an INTEGER value from the stack. If it's 0%, it jumps to the address given by the operand, otherwise does nothing.
+
+## LBOUND
+Pops an integer dim_idx and a reference from the stack, interprets the reference as an array, and reads the LBOUND of the dimension dim_idx of the array, and pushes it on the stack (as a LONG).
+
+Stack before: ..., array_ref, dim_idx
+
+Stack after: ..., lbound
+
+dim_idx is one based. If it's not in the valid range for the array, an INDEX_OUT_OF_RANGE trap is raised.
 
 ## LCASE
 Pops a STRING from the stack, converts it to lower case, and pushes back the result back on the stack.
@@ -392,6 +401,15 @@ Swaps the third top most item on the stack with the second top most one.
 Stack before: ..., value1, value2, value3
 
 Stack after: ..., value2, value1, value3
+
+## UBOUND
+Pops an integer dim_idx and a reference from the stack, interprets the reference as an array, and reads the UBOUND of the dimension dim_idx of the array, and pushes it on the stack (as a LONG).
+
+Stack before: ..., array_ref, dim_idx
+
+Stack after: ..., lbound
+
+dim_idx is one based. If it's not in the valid range for the array, an INDEX_OUT_OF_RANGE trap is raised.
 
 ## UCASE
 Pops a STRING from the stack, converts it to upper case, and pushes back the result back on the stack.
