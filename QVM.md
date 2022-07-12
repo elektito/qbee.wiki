@@ -363,6 +363,15 @@ Stack before: ..., value, reference
 
 Stack after: ...
 
+## STRFIND
+Looks for the occurrence of the string str2 in string str1, starting from index "start" in str1:
+
+Stack before: ..., start, str1, str2
+
+Stack after: ..., result_index
+
+The "start" index is one-based and so is the returned index. If the string is not found, 0 is returned.
+
 ## STRLEFT
 Pops a STRING and an INTEGER n from the stack. Pushes back a new string containing the left n characters of the string.
 
