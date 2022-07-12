@@ -72,7 +72,10 @@ The VM contains the following memory sections:
  - Frames (section id=100..): Each SUB/FUNCTION call has a frame section created for it where arguments and local variables reside. The frame is destroyed when the routine returns and all dynamic arrays pointed to in it (by references) are freed.
 
 # Instruction Set
-QVM supports the following instructions. Each instruction consists of a one byte op-code, and zero, one, or two operands.
+QVM supports the following instructions. Each instruction consists of a one byte op-code, and zero, one, or more operands.
+
+## ABS
+Pops a numeric value from the stack, calculates its absolute value and pushes it back onto the stack as the same type as input.
 
 ## ADD
 Pops two values from the stack, adds them together and pushes the result back onto the stack. The two values should be of the same type and the result will also be of this type.
