@@ -370,7 +370,7 @@ Stack before: ..., start, str1, str2
 
 Stack after: ..., result_index
 
-The "start" index is one-based and so is the returned index. If the string is not found, 0 is returned.
+The "start" index and the returned index are both LONG and one-based. If the string is not found, 0 is returned.
 
 ## STRLEFT
 Pops a STRING and an INTEGER n from the stack. Pushes back a new string containing the left n characters of the string.
